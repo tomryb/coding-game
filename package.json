@@ -1,0 +1,41 @@
+{
+  "name": "mali-userzy",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n frontend,backend -c blue,green \"npm run dev -w frontend\" \"npm run dev -w backend\"",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "lint": "npm run biome:check && npm run lint -w frontend && npm run lint -w backend",
+    "lint:fix": "npm run biome:fix",
+    "test": "npm run test -w frontend && npm run test -w backend",
+    "prepare": "husky",
+    "biome:check": "biome check .",
+    "biome:fix": "biome check --write .",
+    "lint-staged": "lint-staged",
+    "check:updates": "ncu",
+    "update:packages": "ncu -u",
+    "clean:ports": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/clear-ports.ps1"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,json,jsonc,css}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "concurrently": "^9.2.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "npm-check-updates": "^23.1.1"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@reduxjs/toolkit": "^2.17.0",
+    "@xyflow/react": "^13.1.0",
+    "clsx": "^2.1.1",
+    "react-redux": "^9.3.3"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "start": "Start",
+    "learning": "Learning map",
+    "profile": "Profile",
+    "settings": "Settings",
+    "main": "Main navigation"
+  },
+  "home": {
+    "badge": "Learning through arranging and experimenting",
+    "title": "Understand how a program works.",
+    "description": "Arrange colorful blocks, run instructions, and watch what happens on the board.",
+    "start": "Start adventure",
+    "lesson": "View the first lesson",
+    "prototype": "First prototype",
+    "goal": "Reach the star",
+    "hero": "Hero"
+  },
+  "learning": {
+    "eyebrow": "Your map",
+    "title": "Choose the next lesson",
+    "loading": "Loading lessons…",
+    "current": "Current lesson",
+    "completed": "Completed",
+    "open": "Open",
+    "firstSteps": "First steps",
+    "sequenceLesson": "Sequence"
+  },
+  "profile": {
+    "title": "Your profile",
+    "loading": "Loading profile…",
+    "completedLessons": "Completed lessons",
+    "add": "Add profile",
+    "name": "Name",
+    "color": "Color",
+    "save": "Save profile",
+    "nameRequired": "Enter a profile name.",
+    "nameMax": "The name can contain at most 30 characters.",
+    "avatar": "Profile avatar"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageDescription": "Choose the interface language.",
+    "polish": "Polish",
+    "english": "English",
+    "saved": "Language preferences saved."
+  },
+  "editor": {
+    "title": "Mali block editor",
+    "palette": "Block palette",
+    "preview": "Preview",
+    "run": "Run",
+    "undo": "Undo",
+    "redo": "Redo",
+    "defaultMessage": "Add blocks and run the program.",
+    "robotPosition": "Robot position",
+    "robot": "Robot",
+    "star": "Star",
+    "input": "Input of block",
+    "output": "Output of block",
+    "history": "Program history",
+    "previewPosition": "Robot position",
+    "paletteLabel": "Block palette",
+    "areaLabel": "Program area"
+  },
+  "lesson": {
+    "label": "Lesson",
+    "help": "Help the robot reach the star",
+    "sequence": "Arrange a sequence",
+    "description": "Arrange the blocks so the robot reaches the star. You can try several times.",
+    "whatNext": "What will you do?",
+    "step1": "Add a movement block.",
+    "step2": "Connect the blocks in order.",
+    "step3": "Run the program.",
+    "openEditor": "Open editor"
+  },
+  "complete": {
+    "title": "Success!",
+    "description": "You arranged the instructions and the robot reached the goal.",
+    "back": "Back to map",
+    "star": "Star"
+  },
+  "blocks": {
+    "start": "Start",
+    "forward": "Move forward",
+    "right": "Turn right",
+    "repeat": "Repeat 3 times"
+  },
+  "common": {
+    "loading": "Loading…",
+    "close": "Close"
+  }
+}

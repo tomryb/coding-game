@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ChildProfile {
+  id        String     @id @default(cuid())
+  name      String
+  color     String     @default("#3977F6")
+  createdAt DateTime   @default(now())
+  progress  Progress[]
+}
+
+model Lesson {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  description String
+  order       Int
+  progress    Progress[]
+}
+
+model Progress {
+  id        String      @id @default(cuid())
+  childId   String
+  lessonId  String
+  completed Boolean     @default(false)
+  attempts  Int         @default(0)
+  stars     Int         @default(0)
+  updatedAt DateTime    @updatedAt
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  lesson    Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([childId, lessonId])
+}

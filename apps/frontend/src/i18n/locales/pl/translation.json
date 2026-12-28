@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "start": "Start",
+    "learning": "Mapa nauki",
+    "profile": "Profil",
+    "settings": "Ustawienia",
+    "main": "Główna nawigacja"
+  },
+  "home": {
+    "badge": "Nauka przez układanie i eksperymentowanie",
+    "title": "Zrozum, jak działa program.",
+    "description": "Układaj kolorowe bloki, uruchamiaj instrukcje i obserwuj, co dzieje się na planszy.",
+    "start": "Rozpocznij przygodę",
+    "lesson": "Zobacz pierwszą lekcję",
+    "prototype": "Pierwszy prototyp",
+    "goal": "Dotrzyj do gwiazdki",
+    "hero": "Bohater"
+  },
+  "learning": {
+    "eyebrow": "Twoja mapa",
+    "title": "Wybierz następną lekcję",
+    "loading": "Ładowanie lekcji…",
+    "current": "Aktualna lekcja",
+    "completed": "Ukończono",
+    "open": "Otwórz",
+    "firstSteps": "Pierwsze kroki",
+    "sequenceLesson": "Sekwencja"
+  },
+  "profile": {
+    "title": "Twój profil",
+    "loading": "Ładowanie profilu…",
+    "completedLessons": "Ukończone lekcje",
+    "add": "Dodaj profil",
+    "name": "Imię lub nazwa",
+    "color": "Kolor",
+    "save": "Zapisz profil",
+    "nameRequired": "Wpisz nazwę profilu.",
+    "nameMax": "Nazwa może mieć maksymalnie 30 znaków.",
+    "avatar": "Awatar profilu"
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "language": "Język",
+    "languageDescription": "Wybierz język interfejsu.",
+    "polish": "Polski",
+    "english": "Angielski",
+    "saved": "Zapisano preferencje języka."
+  },
+  "editor": {
+    "title": "Edytor bloków Mali",
+    "palette": "Paleta bloków",
+    "preview": "Podgląd",
+    "run": "Uruchom",
+    "undo": "Cofnij",
+    "redo": "Przywróć",
+    "defaultMessage": "Dodaj bloki i uruchom program.",
+    "robotPosition": "Pozycja robota",
+    "robot": "Robot",
+    "star": "Gwiazdka",
+    "input": "Wejście do bloku",
+    "output": "Wyjście z bloku",
+    "history": "Historia programu",
+    "previewPosition": "Pozycja robota",
+    "paletteLabel": "Paleta bloków",
+    "areaLabel": "Obszar programu"
+  },
+  "lesson": {
+    "label": "Lekcja",
+    "help": "Pomóż robotowi dotrzeć do gwiazdki",
+    "sequence": "Ułóż sekwencję",
+    "description": "Ułóż bloki tak, aby robot dotarł do gwiazdki. Możesz spróbować kilka razy.",
+    "whatNext": "Co zrobisz?",
+    "step1": "Dodaj blok ruchu.",
+    "step2": "Połącz bloki w kolejności.",
+    "step3": "Uruchom program.",
+    "openEditor": "Otwórz edytor"
+  },
+  "complete": {
+    "title": "Udało się!",
+    "description": "Ułożyłeś instrukcje i robot dotarł do celu.",
+    "back": "Wróć do mapy",
+    "star": "Gwiazda"
+  },
+  "blocks": {
+    "start": "Start",
+    "forward": "Idź do przodu",
+    "right": "Skręć w prawo",
+    "repeat": "Powtórz 3 razy"
+  },
+  "common": {
+    "loading": "Ładowanie…",
+    "close": "Zamknij"
+  }
+}
