@@ -9,3 +9,4 @@ playwright-report/
 .env.local
 *.log
 apps/backend/prisma/dev.db
+apps/frontend/.storybook/storybook.lock

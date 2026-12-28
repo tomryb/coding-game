@@ -36,6 +36,7 @@
     "save": "Zapisz profil",
     "nameRequired": "Wpisz nazwę profilu.",
     "nameMax": "Nazwa może mieć maksymalnie 30 znaków.",
+    "saveError": "Nie udało się zapisać profilu. Spróbuj ponownie.",
     "avatar": "Awatar profilu"
   },
   "settings": {

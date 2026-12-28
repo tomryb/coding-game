@@ -14,4 +14,12 @@ describe("API", () => {
     expect(response.status).toBe(400);
     expect(response.body.error).toBe("Nieprawidłowe dane profilu.");
   });
+
+  it("returns 400 for malformed JSON instead of a server error", async () => {
+    const response = await request(app)
+      .post("/api/profiles")
+      .set("Content-Type", "application/json")
+      .send("{ not json");
+    expect(response.status).toBe(400);
+  });
 });

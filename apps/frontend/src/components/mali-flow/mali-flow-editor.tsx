@@ -139,7 +139,7 @@ export function MaliFlowEditor() {
         childId: "demo-child",
         lessonSlug: "sequence",
         completed: true,
-        attempts: attempts + 1,
+        attempts: Math.min(attempts + 1, 100),
         stars: 3,
       });
     }
@@ -159,12 +159,17 @@ export function MaliFlowEditor() {
         event.preventDefault();
         const rawBlock = event.dataTransfer.getData("application/mali-block");
         if (!rawBlock) return;
-        const block = JSON.parse(rawBlock) as {
+        let block: {
           category: MaliBlockCategory;
           label: string;
           instruction: MaliBlockData["instruction"];
           repeatCount?: number;
         };
+        try {
+          block = JSON.parse(rawBlock);
+        } catch {
+          return;
+        }
         addBlock(block.category, block.label, block.instruction, block.repeatCount);
       }}
     >
@@ -212,8 +217,8 @@ export function MaliFlowEditor() {
           <div
             className="absolute flex h-12 w-12 items-center justify-center rounded-xl text-3xl transition-all duration-500"
             style={{
-              left: `${Math.min(currentFrame.x, 3) * 25 + 5}%`,
-              top: `${Math.min(currentFrame.y, 2) * 33 + 8}%`,
+              left: `${Math.min(Math.max(currentFrame.x, 0), 3) * 25 + 5}%`,
+              top: `${Math.min(Math.max(currentFrame.y, 0), 2) * 33 + 8}%`,
             }}
             role="img"
             aria-label={t("editor.robot")}

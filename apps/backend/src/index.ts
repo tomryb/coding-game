@@ -77,9 +77,16 @@ const progressSchema = z.object({
 app.put("/api/progress/:childId/:lessonSlug", async (request, response, next) => {
   try {
     const input = progressSchema.parse(request.body);
-    const lesson = await prisma.lesson.findUnique({ where: { slug: request.params.lessonSlug } });
+    const [lesson, child] = await Promise.all([
+      prisma.lesson.findUnique({ where: { slug: request.params.lessonSlug } }),
+      prisma.childProfile.findUnique({ where: { id: request.params.childId } }),
+    ]);
     if (!lesson) {
       response.status(404).json({ error: "Nie znaleziono lekcji." });
+      return;
+    }
+    if (!child) {
+      response.status(404).json({ error: "Nie znaleziono profilu." });
       return;
     }
 
@@ -101,6 +108,12 @@ app.put("/api/progress/:childId/:lessonSlug", async (request, response, next) =>
   }
 });
 
+// Błędy parsowania body (np. niepoprawny JSON) niosą status 4xx i nie są awarią serwera.
+function clientErrorStatus(error: unknown): number | undefined {
+  const status = (error as { status?: unknown } | null)?.status;
+  return typeof status === "number" && status >= 400 && status < 500 ? status : undefined;
+}
+
 app.use(
   (
     error: unknown,
@@ -109,6 +122,11 @@ app.use(
     _next: express.NextFunction,
   ) => {
     void _next;
+    const status = clientErrorStatus(error);
+    if (status) {
+      response.status(status).json({ error: "Nieprawidłowe żądanie." });
+      return;
+    }
     console.error(error);
     response.status(500).json({ error: "Wystąpił wewnętrzny błąd serwera." });
   },

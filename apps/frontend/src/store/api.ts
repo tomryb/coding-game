@@ -40,7 +40,7 @@ export const api = createApi({
       }>,
       string
     >({
-      query: (childId) => `/api/progress/${childId}`,
+      query: (childId) => `/api/progress/${encodeURIComponent(childId)}`,
       providesTags: ["Progress"],
     }),
     saveProgress: builder.mutation<
@@ -48,7 +48,7 @@ export const api = createApi({
       { childId: string; lessonSlug: string; completed: boolean; attempts: number; stars: number }
     >({
       query: ({ childId, lessonSlug, ...body }) => ({
-        url: `/api/progress/${childId}/${lessonSlug}`,
+        url: `/api/progress/${encodeURIComponent(childId)}/${encodeURIComponent(lessonSlug)}`,
         method: "PUT",
         body,
       }),

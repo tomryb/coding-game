@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { MaliFlowEditor } from "@/components/mali-flow/mali-flow-editor";
-import { MaliButton } from "@/components/mali-ui/mali-button";
+import { maliButtonClasses } from "@/components/mali-ui/mali-button";
 import { MaliShell } from "@/components/mali-ui/mali-shell";
 
 export default function Home() {
@@ -34,11 +34,11 @@ export default function Home() {
               {t("home.description")}
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link href="/learning">
-                <MaliButton>{t("home.start")}</MaliButton>
+              <Link href="/learning" className={maliButtonClasses()}>
+                {t("home.start")}
               </Link>
-              <Link href="/learning">
-                <MaliButton variant="secondary">{t("home.lesson")}</MaliButton>
+              <Link href="/learning" className={maliButtonClasses("secondary")}>
+                {t("home.lesson")}
               </Link>
             </div>
           </div>

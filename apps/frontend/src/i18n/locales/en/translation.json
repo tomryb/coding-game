@@ -36,6 +36,7 @@
     "save": "Save profile",
     "nameRequired": "Enter a profile name.",
     "nameMax": "The name can contain at most 30 characters.",
+    "saveError": "Could not save the profile. Please try again.",
     "avatar": "Profile avatar"
   },
   "settings": {

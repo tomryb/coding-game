@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { use } from "react";
 import { useTranslation } from "react-i18next";
-import { MaliButton } from "@/components/mali-ui/mali-button";
+import { maliButtonClasses } from "@/components/mali-ui/mali-button";
 import { MaliCard } from "@/components/mali-ui/mali-card";
 import { MaliShell } from "@/components/mali-ui/mali-shell";
 
@@ -37,8 +37,8 @@ export function LessonPageContent({ params }: { params: Promise<{ slug: string }
             <li>2. {t("lesson.step2")}</li>
             <li>3. {t("lesson.step3")}</li>
           </ul>
-          <Link href="/#edytor" className="mt-6 block">
-            <MaliButton className="w-full">{t("lesson.openEditor")}</MaliButton>
+          <Link href="/#edytor" className={`mt-6 block text-center ${maliButtonClasses()}`}>
+            {t("lesson.openEditor")}
           </Link>
         </MaliCard>
       </section>
